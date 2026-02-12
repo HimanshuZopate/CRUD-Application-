@@ -1,0 +1,342 @@
+:root {
+    --bg: #eef2ff;
+    --panel: #ffffff;
+    --panel-alt: #f8faff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #dbe3f5;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --ok: #16a34a;
+    --low: #f59e0b;
+    --out: #ef4444;
+    --shadow: 0 14px 30px rgba(37, 99, 235, 0.1);
+}
+
+html[data-theme="dark"] {
+    --bg: #111827;
+    --panel: #1f2937;
+    --panel-alt: #273548;
+    --text: #f3f4f6;
+    --muted: #c1c9d6;
+    --border: #3b4d66;
+    --primary: #60a5fa;
+    --primary-hover: #3b82f6;
+    --danger: #f87171;
+    --danger-hover: #ef4444;
+    --ok: #22c55e;
+    --low: #fbbf24;
+    --out: #f87171;
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(180deg, var(--bg), #dce5ff 120%);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+html[data-theme="dark"] body {
+    background: linear-gradient(180deg, #111827, #0b1220 120%);
+}
+
+.app-shell {
+    width: min(1100px, 92%);
+    margin: 2rem auto 3rem;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 0.25rem 0 0;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.theme-toggle {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+}
+
+.stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    box-shadow: var(--shadow);
+}
+
+.stat-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.stat-card h2 {
+    margin: 0.45rem 0 0;
+    font-size: 1.7rem;
+}
+
+.stat-card.warning h2 {
+    color: var(--low);
+}
+
+.layout-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 1rem;
+}
+
+.panel h3 {
+    margin: 0.2rem 0 1rem;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    color: var(--muted);
+}
+
+input,
+select,
+button {
+    font: inherit;
+}
+
+input,
+select {
+    width: 100%;
+    margin-top: 0.35rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.65rem 0.7rem;
+    background: var(--panel-alt);
+    color: var(--text);
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    border-color: var(--primary);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+}
+
+.button-row {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.2rem;
+}
+
+.primary-btn,
+.ghost-btn,
+.secondary-btn,
+.danger-btn {
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    padding: 0.62rem 0.9rem;
+    font-weight: 600;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: #fff;
+}
+
+.primary-btn:hover {
+    background: var(--primary-hover);
+}
+
+.ghost-btn,
+.secondary-btn {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.danger-btn {
+    background: var(--danger);
+    color: #fff;
+}
+
+.danger-btn:hover {
+    background: var(--danger-hover);
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+#list-summary {
+    margin: 0;
+    color: var(--muted);
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 0.7rem;
+    margin-bottom: 0.9rem;
+}
+
+.inventory-list {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.inventory-card,
+.empty-state {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel-alt);
+    padding: 0.85rem;
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.card-head h4 {
+    margin: 0;
+}
+
+.meta {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.stock-pill {
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+}
+
+.stock-pill.ok {
+    color: var(--ok);
+    border-color: color-mix(in srgb, var(--ok) 40%, transparent);
+    background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+
+.stock-pill.low {
+    color: var(--low);
+    border-color: color-mix(in srgb, var(--low) 45%, transparent);
+    background: color-mix(in srgb, var(--low) 12%, transparent);
+}
+
+.stock-pill.out {
+    color: var(--out);
+    border-color: color-mix(in srgb, var(--out) 45%, transparent);
+    background: color-mix(in srgb, var(--out) 12%, transparent);
+}
+
+.card-metrics {
+    margin: 0.7rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    color: var(--muted);
+}
+
+.card-metrics p {
+    margin: 0;
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 920px) {
+    .layout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-panel {
+        order: 1;
+    }
+
+    .list-panel {
+        order: 2;
+    }
+}
+
+@media (max-width: 640px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row,
+    .filters,
+    .card-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .button-row,
+    .card-actions,
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

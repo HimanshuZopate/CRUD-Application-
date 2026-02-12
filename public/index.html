@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Inventory Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Operations Dashboard</p>
+                <h1>☕ Cafe Inventory Hub</h1>
+            </div>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙 Dark Mode</button>
+        </header>
+
+        <section class="stats-grid" id="stats-grid">
+            <article class="stat-card">
+                <p>Total Products</p>
+                <h2 id="stat-products">0</h2>
+            </article>
+            <article class="stat-card">
+                <p>Total Units</p>
+                <h2 id="stat-units">0</h2>
+            </article>
+            <article class="stat-card warning">
+                <p>Low Stock</p>
+                <h2 id="stat-low">0</h2>
+            </article>
+        </section>
+
+        <main class="layout-grid">
+            <section class="panel form-panel">
+                <h3 id="form-title">Add Inventory Item</h3>
+                <form id="inventory-form">
+                    <input type="hidden" id="item-id">
+
+                    <label>
+                        Item Name
+                        <input type="text" id="item-name" placeholder="e.g. Vanilla Syrup" required>
+                    </label>
+
+                    <label>
+                        Category
+                        <select id="category" required>
+                            <option value="Beverage">Beverage</option>
+                            <option value="Snack">Snack</option>
+                            <option value="Add-on">Add-on</option>
+                            <option value="Packaging">Packaging</option>
+                            <option value="Cleaning">Cleaning</option>
+                        </select>
+                    </label>
+
+                    <div class="form-row">
+                        <label>
+                            Quantity
+                            <input type="number" id="quantity" min="0" required>
+                        </label>
+                        <label>
+                            Reorder Level
+                            <input type="number" id="reorder-level" min="0" required>
+                        </label>
+                    </div>
+
+                    <label>
+                        Supplier
+                        <input type="text" id="supplier" placeholder="Supplier name" required>
+                    </label>
+
+                    <div class="button-row">
+                        <button type="submit" id="submit-btn" class="primary-btn">Add Item</button>
+                        <button type="button" id="cancel-btn" class="ghost-btn hidden">Cancel Edit</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel list-panel">
+                <div class="list-header">
+                    <h3>Inventory Items</h3>
+                    <p id="list-summary">0 records</p>
+                </div>
+
+                <div class="filters">
+                    <input type="search" id="search-input" placeholder="Search item or supplier...">
+                    <select id="stock-filter">
+                        <option value="all">All Stock States</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock</option>
+                        <option value="ok">Healthy Stock</option>
+                    </select>
+                </div>
+
+                <div id="inventory-list" class="inventory-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
